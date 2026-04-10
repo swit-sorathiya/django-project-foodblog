@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Menu</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:linear-gradient(135deg,#f5f7fa,#c3cfe2);
+font-family:sans-serif;
+}
+/* HERO SECTION */
+
+.hero-section{
+    height:100vh;
+    background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') center/cover no-repeat;
+    position:relative;
+    overflow:hidden;
+}
+
+/* DARK OVERLAY */
+.hero-overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,rgba(0,0,0,0.7),rgba(255,87,34,0.4));
+}
+
+/* CONTENT */
+.hero-content{
+    position:relative;
+    z-index:2;
+    animation:fadeZoom 1.5s ease;
+}
+
+/* TITLE */
+.hero-title{
+    font-size:60px;
+    font-weight:700;
+    letter-spacing:2px;
+    animation:slideDown 1s ease;
+}
+
+/* SUBTITLE */
+.hero-subtitle{
+    font-size:20px;
+    margin-top:10px;
+    animation:fadeIn 2s ease;
+}
+
+/* BUTTON */
+.btn-hero{
+    background:linear-gradient(45deg,#ff7e5f,#ff5722);
+    border:none;
+    color:white;
+    padding:10px 30px;
+    border-radius:30px;
+    transition:0.4s;
+}
+
+.btn-hero:hover{
+    transform:scale(1.1);
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeZoom{
+    from{opacity:0;transform:scale(0.8);}
+    to{opacity:1;transform:scale(1);}
+}
+
+@keyframes slideDown{
+    from{opacity:0;transform:translateY(-50px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* CARD */
+
+.menu-card{
+border:none;
+border-radius:20px;
+overflow:hidden;
+transition:0.5s;
+animation:fadeUp 1s;
+}
+
+.menu-card img{
+height:200px;
+object-fit:cover;
+transition:0.5s;
+}
+
+.menu-card:hover{
+transform:translateY(-10px) scale(1.05);
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.menu-card:hover img{
+transform:scale(1.1);
+}
+
+.price{
+position:absolute;
+top:10px;
+right:10px;
+background:#ff5722;
+color:white;
+padding:5px 12px;
+border-radius:20px;
+}
+
+/* BUTTON */
+
+.btn-order{
+background:#ff7e5f;
+border:none;
+color:white;
+border-radius:20px;
+padding:8px 20px;
+}
+
+.btn-order:hover{
+background:#ff5722;
+transform:scale(1.1);
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(30px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+</style>
+
+</head>
+
+<body>
+{% include 'header.html' %}
+<section class="hero-section d-flex align-items-center justify-content-center text-center">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content text-white">
+        <h1 class="hero-title">Delicious Food 🍔</h1>
+        <p class="hero-subtitle">Taste the best dishes made with love</p>
+        <a href="#menu" class="btn btn-hero mt-3">Explore Menu</a>
+    </div>
+
+</section>
+<div class="container mt-5">
+
+<h2 class="text-center mb-4">🍽️ Food Menu</h2>
+
+<div class="row">
+
+{% for food in foods %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card menu-card">
+
+<span class="price">₹{{ food.price }}</span>
+
+<img src="{{ food.image }}">
+
+<div class="card-body text-center">
+
+<h5>{{ food.name }}</h5>
+<p>{{ food.description }}</p>
+
+<button class="btn btn-order">Order</button>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<!-- PAGINATION -->
+
+<div class="text-center mt-4">
+
+{% if foods.has_previous %}
+<a href="?page={{ foods.previous_page_number }}" class="btn btn-dark">⬅ Prev</a>
+{% endif %}
+
+<span class="mx-3">Page {{ foods.number }} of {{ foods.paginator.num_pages }}</span>
+
+{% if foods.has_next %}
+<a href="?page={{ foods.next_page_number }}" class="btn btn-dark">Next ➡</a>
+{% endif %}
+
+</div>
+
+</div>
+{% include 'footer.html' %}
+
+</body>
+</html>

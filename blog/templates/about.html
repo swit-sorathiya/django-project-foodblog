@@ -1,0 +1,290 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About - Food Blog</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+
+/* GLOBAL */
+
+body{
+font-family:'Poppins', sans-serif;
+background:linear-gradient(135deg,#eef2f3,#dfe9f3);
+overflow-x:hidden;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+height:100vh;
+background:url("https://images.unsplash.com/photo-1504674900247-0877df9cc836") no-repeat center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+text-align:center;
+position:relative;
+overflow:hidden;
+animation:zoomBg 15s infinite alternate;
+}
+
+/* animated overlay */
+.hero::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:0;
+background:linear-gradient(270deg,rgba(0,0,0,0.8),rgba(255,87,34,0.5),rgba(0,0,0,0.8));
+background-size:600% 600%;
+animation:gradientMove 8s ease infinite;
+z-index:0;
+}
+
+/* particles */
+.hero::after{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background:radial-gradient(circle, rgba(255,255,255,0.08) 10%, transparent 10%);
+background-size:50px 50px;
+animation:moveParticles 25s linear infinite;
+z-index:0;
+}
+
+.hero div{
+position:relative;
+z-index:2;
+animation:fadeUp 1.5s ease;
+}
+
+.hero h1{
+font-size:60px;
+font-weight:700;
+letter-spacing:2px;
+text-shadow:0 5px 20px rgba(0,0,0,0.7);
+animation:slideDown 1s ease;
+}
+
+.hero p{
+font-size:20px;
+animation:fadeIn 2s ease;
+}
+
+/* ================= ABOUT ================= */
+
+.about-img{
+width:100%;
+height:350px;
+object-fit:cover;
+border-radius:20px;
+transition:0.5s;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.about-img:hover{
+transform:scale(1.08) rotate(1deg);
+}
+
+.about-box{
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+animation:fadeUp 1.2s ease;
+}
+
+/* ================= TEAM ================= */
+
+.team-card{
+border:none;
+border-radius:20px;
+overflow:hidden;
+transition:0.4s;
+position:relative;
+background:white;
+}
+
+.team-card img{
+height:250px;
+object-fit:cover;
+transition:0.5s;
+}
+
+/* glow border */
+.team-card::before{
+content:"";
+position:absolute;
+inset:0;
+border-radius:5px;
+padding:2px;
+background:linear-gradient(45deg,#ff7e5f,#ff5722,#ff9800);
+-webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+-webkit-mask-composite:xor;
+mask-composite:exclude;
+opacity:0;
+transition:0.4s;
+}
+
+.team-card:hover::before{
+opacity:1;
+}
+
+.team-card:hover{
+transform:translateY(-15px) scale(1.05);
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.team-card:hover img{
+transform:scale(1.1);
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+@keyframes zoomBg{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+@keyframes moveParticles{
+from{transform:translate(0,0);}
+to{transform:translate(-200px,-200px);}
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(40px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes slideDown{
+from{opacity:0;transform:translateY(-60px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+{% include 'header.html' %}
+
+<!-- HERO -->
+
+<div class="hero">
+<div>
+<h1>About Our Food Blog</h1>
+<p>Discover our story and love for food</p>
+</div>
+</div>
+
+<!-- ABOUT -->
+
+<div class="container mt-5">
+<div class="row align-items-center">
+
+<div class="col-md-6" data-aos="fade-right">
+<img src="https://images.unsplash.com/photo-1555992336-03a23c7b20ee" class="about-img">
+</div>
+
+<div class="col-md-6" data-aos="fade-left">
+<div class="about-box">
+<h2>Who We Are</h2>
+
+<p>
+FoodBlog is a place where food lovers discover amazing restaurants,
+delicious recipes, and honest food reviews.
+</p>
+
+<p>
+Our goal is to share the best food experiences and help people
+find great places to eat.
+</p>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- TEAM -->
+
+<div class="container mt-5">
+
+<h2 class="text-center mb-4">Our Team</h2>
+
+<div class="row">
+
+<div class="col-md-4" data-aos="zoom-in">
+<div class="card team-card">
+<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d">
+<div class="card-body text-center">
+<h5>John</h5>
+<p>Restaurant Reviewer</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-4" data-aos="zoom-in">
+<div class="card team-card">
+<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330">
+<div class="card-body text-center">
+<h5>Sarah</h5>
+<p>Food Blogger</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-4" data-aos="zoom-in">
+<div class="card team-card">
+<img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12">
+<div class="card-body text-center">
+<h5>Alex</h5>
+<p>Head Chef</p>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+{% include 'footer.html' %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({
+duration:1200,
+once:true
+});
+</script>
+
+</body>
+</html>

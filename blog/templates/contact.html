@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* GLOBAL */
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#eef2f3,#dfe9f3);
+overflow-x:hidden;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+height:100vh;
+background:url("https://images.unsplash.com/photo-1555396273-367ea4eb4db5") no-repeat center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+position:relative;
+overflow:hidden;
+animation:zoomBg 15s infinite alternate;
+}
+
+/* animated overlay */
+.hero::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(270deg,rgba(0,0,0,0.8),rgba(255,75,43,0.5),rgba(0,0,0,0.8));
+background-size:600% 600%;
+animation:gradientMove 8s ease infinite;
+}
+
+/* particles */
+.hero::after{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background:radial-gradient(circle, rgba(255,255,255,0.08) 10%, transparent 10%);
+background-size:50px 50px;
+animation:moveParticles 25s linear infinite;
+}
+
+.hero h1{
+position:relative;
+z-index:2;
+font-size:60px;
+}
+
+/* ================= FORM ================= */
+
+.form-box{
+background:rgba(255,255,255,0.3);
+backdrop-filter:blur(12px);
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* floating input */
+
+.form-control{
+border-radius:30px;
+padding:12px 20px;
+border:none;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-control:focus{
+box-shadow:0 0 10px rgba(255,75,43,0.6);
+}
+
+/* ================= BUTTON ================= */
+
+.btn-contact{
+background:linear-gradient(45deg,#ff4b2b,#ff7e5f);
+border:none;
+color:white;
+border-radius:30px;
+padding:10px 25px;
+transition:0.4s;
+}
+
+.btn-contact:hover{
+transform:scale(1.1);
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* ================= CONTACT CARDS ================= */
+
+.contact-card{
+border:none;
+border-radius:20px;
+transition:0.4s;
+background:white;
+}
+
+.contact-card:hover{
+transform:translateY(-10px) scale(1.05);
+box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* ================= MAP ================= */
+
+.map-box iframe{
+border-radius:20px;
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+@keyframes zoomBg{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+@keyframes moveParticles{
+from{transform:translate(0,0);}
+to{transform:translate(-200px,-200px);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+{% include 'header.html' %}
+
+<!-- HERO -->
+
+<div class="hero">
+<h1>Contact Us</h1>
+</div>
+
+<!-- CONTACT -->
+
+<div class="container mt-5">
+
+<div class="row">
+
+<!-- FORM -->
+
+<div class="col-md-8">
+
+<div class="form-box">
+
+<h3 class="mb-4">Send Message</h3>
+
+<form method="POST">
+{% csrf_token %}
+
+<input type="text" class="form-control mb-3" name="name" placeholder="Your Name">
+
+<input type="email" class="form-control mb-3" name="email" placeholder="Your Email">
+
+<input type="text" class="form-control mb-3" name="subject" placeholder="Subject">
+
+<textarea class="form-control mb-3" rows="5" name="message" placeholder="Message"></textarea>
+
+<button class="btn btn-contact">Send Message</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- INFO -->
+
+<div class="col-md-4">
+
+<div class="card p-3 mb-3 contact-card">
+<h5>📍 Address</h5>
+<p>Ahmedabad, Gujarat</p>
+</div>
+
+<div class="card p-3 mb-3 contact-card">
+<h5>📞 Phone</h5>
+<p>+91 9876543210</p>
+</div>
+
+<div class="card p-3 mb-3 contact-card">
+<h5>📧 Email</h5>
+<p>restaurant@email.com</p>
+</div>
+
+<div class="card p-3 contact-card">
+<h5>🕒 Hours</h5>
+<p>Mon - Sun : 10AM - 11PM</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MAP -->
+
+<div class="container mt-5">
+
+<div class="map-box">
+<iframe 
+src="https://maps.google.com/maps?q=Ahmedabad&t=&z=13&ie=UTF8&iwloc=&output=embed"
+height="400"
+style="width:100%;">
+</iframe>
+</div>
+
+</div>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

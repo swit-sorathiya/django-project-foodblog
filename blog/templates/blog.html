@@ -1,0 +1,299 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Food Blog</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* GLOBAL */
+
+body{
+font-family:'Poppins', sans-serif;
+background:linear-gradient(135deg,#eef2f3,#dfe9f3);
+overflow-x:hidden;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+height:100vh;
+background:url("https://images.unsplash.com/photo-1504674900247-0877df9cc836") no-repeat center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+text-align:center;
+position:relative;
+overflow:hidden;
+animation:zoomBg 15s infinite alternate;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(270deg,rgba(0,0,0,0.8),rgba(255,61,61,0.5),rgba(0,0,0,0.8));
+background-size:600% 600%;
+animation:gradientMove 8s ease infinite;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background:radial-gradient(circle, rgba(255,255,255,0.08) 10%, transparent 10%);
+background-size:50px 50px;
+animation:moveParticles 25s linear infinite;
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+animation:fadeUp 1.5s ease;
+}
+
+.hero h1{
+font-size:70px;
+font-weight:700;
+text-shadow:0 5px 20px rgba(0,0,0,0.7);
+}
+
+.hero p{
+font-size:20px;
+}
+
+/* ================= BLOG ================= */
+
+.blog-post{
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+transition:0.4s;
+}
+
+.blog-post:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+.blog-post img{
+width:100%;
+border-radius:15px;
+transition:0.4s;
+}
+
+.blog-post:hover img{
+transform:scale(1.05);
+}
+
+.blog-title{
+font-weight:700;
+margin-top:15px;
+}
+
+/* BUTTON EFFECT */
+
+.btn-danger{
+position:relative;
+overflow:hidden;
+transition:0.4s;
+}
+
+.btn-danger::before{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(120deg,transparent,rgba(255,255,255,0.6),transparent);
+transition:0.5s;
+}
+
+.btn-danger:hover::before{
+left:100%;
+}
+
+.btn-danger:hover{
+transform:scale(1.1);
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+background:rgba(255,255,255,0.4);
+backdrop-filter:blur(10px);
+padding:25px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.search-box{
+background:linear-gradient(45deg,#ff3d3d,#ff7e5f);
+border-radius:30px;
+padding:10px 15px;
+}
+
+.search-box input{
+border:none;
+background:transparent;
+color:white;
+width:100%;
+outline:none;
+}
+
+.category-box h5{
+background:linear-gradient(45deg,#ff3d3d,#ff7e5f);
+color:white;
+padding:10px;
+text-align:center;
+border-radius:10px;
+}
+
+.category-box li{
+padding:10px;
+border-bottom:1px solid #eee;
+display:flex;
+justify-content:space-between;
+transition:0.3s;
+}
+
+.category-box li:hover{
+background:#f1f1f1;
+transform:translateX(5px);
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+@keyframes zoomBg{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+@keyframes moveParticles{
+from{transform:translate(0,0);}
+to{transform:translate(-200px,-200px);}
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(40px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+{% include 'header.html' %}
+
+<!-- HERO -->
+
+<div class="hero">
+<div class="hero-content">
+<h1>Food Blog</h1>
+<p>Latest Restaurant Stories & Food Reviews</p>
+</div>
+</div>
+
+<!-- CONTENT -->
+
+<div class="container mt-5">
+
+<div class="row">
+
+<!-- BLOG -->
+
+<div class="col-md-8">
+
+<div class="blog-post mb-5">
+
+<img src="https://restaurantindia.s3.ap-south-1.amazonaws.com/s3fs-public/2023-08/Food%20Tech.jpg">
+
+<h3 class="blog-title">The Glossary Of Telescopes</h3>
+
+<p class="content">
+<span class="short">MCSE boot camps have its supporters...</span>
+<span class="full" style="display:none;">
+MCSE boot camps have its supporters and its detractors.
+Some people do not understand why you should spend money.
+</span>
+</p>
+
+<button class="btn btn-danger" onclick="toggleText(this)">View More</button>
+
+</div>
+
+</div>
+
+<!-- SIDEBAR -->
+
+<div class="col-md-4">
+
+<div class="sidebar mb-4">
+<div class="search-box">
+<input type="text" placeholder="Search Posts">
+</div>
+</div>
+
+<div class="sidebar category-box">
+
+<h5>Post Categories</h5>
+
+<ul>
+<li>Technology <span>37</span></li>
+<li>Lifestyle <span>24</span></li>
+<li>Fashion <span>59</span></li>
+<li>Food <span>15</span></li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% include 'footer.html' %}
+
+<script>
+function toggleText(btn){
+let content = btn.previousElementSibling;
+let shortText = content.querySelector('.short');
+let fullText = content.querySelector('.full');
+
+if(fullText.style.display === "none"){
+fullText.style.display = "inline";
+shortText.style.display = "none";
+btn.innerText = "View Less";
+}else{
+fullText.style.display = "none";
+shortText.style.display = "inline";
+btn.innerText = "View More";
+}
+}
+</script>
+
+</body>
+</html>
